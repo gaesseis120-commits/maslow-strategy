@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta de Valor - Maslow</title>
+    <!-- Tailwind CSS para el diseño -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent-gold: #D4AF37;
+            --text-main: #332D2D;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Estructura de Arcos Concéntricos */
+        .modern-pyramid {
+            position: relative;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin: 2rem 0;
+        }
+
+        .arc-level {
+            position: absolute;
+            bottom: 0;
+            border-top-left-radius: 500px;
+            border-top-right-radius: 500px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 15px;
+            border: 2px solid white;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+        }
+
+        .arc-level span {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: white;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        /* Colores y Tamaños (Ajustables para el grupo) */
+        .arc-5 { width: 120px; height: 100px; z-index: 5; background: #D4AF37; }
+        .arc-4 { width: 220px; height: 175px; z-index: 4; background: #B8860B; }
+        .arc-3 { width: 320px; height: 250px; z-index: 3; background: #8B4513; }
+        .arc-2 { width: 420px; height: 325px; z-index: 2; background: #5D4037; }
+        .arc-1 { width: 520px; height: 400px; z-index: 1; background: #BDBDBD; }
+
+        .arc-level:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .arc-level.active {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            border: 3px solid #fff;
+        }
+
+        /* Panel de Información */
+        .info-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+            max-width: 550px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .info-panel.visible { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="max-w-2xl w-full p-4">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-[#2c241e]">Estrategia Maslow</h1>
+            <p class="text-gray-500 text-sm">Haz clic en cada nivel para explorar</p>
+        </div>
+
+        <div class="modern-pyramid">
+            <div id="btn-1" class="arc-level arc-1" onclick="updateView(1)"><span>Fisiológico</span></div>
+            <div id="btn-2" class="arc-level arc-2" onclick="updateView(2)"><span>Seguridad</span></div>
+            <div id="btn-3" class="arc-level arc-3" onclick="updateView(3)"><span>Pertenencia</span></div>
+            <div id="btn-4" class="arc-level arc-4" onclick="updateView(4)"><span>Estima</span></div>
+            <div id="btn-5" class="arc-level arc-5" onclick="updateView(5)"><span>Autorrealización</span></div>
+        </div>
+
+        <!-- Contenedores de Información (Contenido que te enviaron) -->
+        <div id="panel-container">
+            <div id="box-5" class="info-panel mx-auto text-center">
+                <span class="text-xs font-bold text-yellow-600 bg-yellow-100 px-3 py-1 rounded-full">NIVEL 5</span>
+                <h2 class="text-2xl font-bold mt-2">Autorrealización</h2>
+                <p class="text-gray-600 mt-2">Verse y sentirse como la mejor versión de sí misma.</p>
+                <p class="italic text-gray-800 mt-4 border-l-4 border-yellow-500 pl-4">"Tú mereces lucir increíble cada día, no solo en ocasiones especiales."</p>
+            </div>
+
+            <div id="box-4" class="info-panel mx-auto text-center">
+                <span class="text-xs font-bold text-yellow-800 bg-yellow-100 px-3 py-1 rounded-full">NIVEL 4</span>
+                <h2 class="text-2xl font-bold mt-2">Estima</h2>
+                <p class="text-gray-600 mt-2">Confianza, imagen personal y reconocimiento social.</p>
+                <p class="italic text-gray-800 mt-4 border-l-4 border-yellow-700 pl-4">"Un cabello bien cuidado te da seguridad para enfrentar cualquier día."</p>
+            </div>
+
+            <div id="box-3" class="info-panel mx-auto text-center">
+                <span class="text-xs font-bold text-amber-900 bg-amber-100 px-3 py-1 rounded-full">NIVEL 3</span>
+                <h2 class="text-2xl font-bold mt-2">Pertenencia</h2>
+                <p class="text-gray-600 mt-2">Vínculos de comunidad, amistad y confianza del barrio.</p>
+                <p class="italic text-gray-800 mt-4 border-l-4 border-amber-800 pl-4">"Aquí te atiendo como a una amiga, no como a un número más."</p>
+            </div>
+
+            <div id="box-2" class="info-panel mx-auto text-center">
+                <span class="text-xs font-bold text-stone-900 bg-stone-100 px-3 py-1 rounded-full">NIVEL 2</span>
+                <h2 class="text-2xl font-bold mt-2">Seguridad</h2>
+                <p class="text-gray-600 mt-2">Espacio privado, precios estables y atención confiable.</p>
+                <p class="italic text-gray-800 mt-4 border-l-4 border-stone-800 pl-4">"14 años cuidando tu cabello con los mismos productos profesionales."</p>
+            </div>
+
+            <div id="box-1" class="info-panel mx-auto text-center">
+                <span class="text-xs font-bold text-gray-500 bg-gray-100 px-3 py-1 rounded-full">NIVEL 1</span>
+                <h2 class="text-2xl font-bold mt-2 text-gray-400">Fisiológico</h2>
+                <p class="text-gray-500 mt-2">Necesidades básicas de supervivencia.</p>
+                <p class="text-sm text-gray-400 mt-4">No aplica directamente al servicio de peluquería.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateView(id) {
+            // Limpiar estados previos
+            document.querySelectorAll('.info-panel').forEach(p => p.classList.remove('visible'));
+            document.querySelectorAll('.arc-level').forEach(a => a.classList.remove('active'));
+            
+            // Activar seleccionados
+            document.getElementById('box-' + id).classList.add('visible');
+            document.getElementById('btn-' + id).classList.add('active');
+        }
+
+        // Mostrar nivel 5 por defecto al cargar
+        window.onload = () => updateView(5);
+    </script>
+</body>
+</html>
